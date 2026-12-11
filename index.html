@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kisakye Digital Gadgets & Accessories</title>
+<style>
+:root{--navy:#102b62;--blue:#1769aa;--green:#168a45;--gold:#f5b82e}
+*{box-sizing:border-box}body{margin:0;font:16px Arial,sans-serif;background:#f4f7fb;color:#202938;line-height:1.5}
+header{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;text-align:center;padding:26px 14px}header h1{margin:0;font-size:clamp(22px,4vw,36px)}.tag{color:#ffe08a;font-weight:bold}
+nav{background:#091d43;padding:12px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}nav a,nav button{color:white;text-decoration:none;background:none;border:0;padding:8px;cursor:pointer;font-size:15px}
+main{width:min(1150px,94%);margin:auto}.hero,.panel,.card{background:white;border-radius:12px;padding:18px;box-shadow:0 3px 12px #172b4d12;margin:18px 0}
+.hero{text-align:center;padding:28px}.hero h2,h2{color:var(--navy)}.cta,.btn{display:inline-block;background:var(--green);color:white;border:0;border-radius:7px;padding:10px 15px;text-decoration:none;cursor:pointer}
+section{padding:12px 0}.section-title{text-align:center;color:var(--navy)}.tools{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:14px}
+input,select,textarea{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:7px;max-width:100%}#search{width:min(450px,100%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}.card{display:flex;flex-direction:column;margin:0}.media{height:140px;background:#eef3f9;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}.media img,.media video{width:100%;height:100%;object-fit:cover}.placeholder{font-size:48px}
+.card h3{color:var(--navy);margin:9px 0 2px}.price{font-weight:bold;color:var(--green);font-size:18px}.old{text-decoration:line-through;color:#888;font-size:13px}.card p{color:#667085;font-size:14px}.card .btn{margin-top:auto}.pill{background:#fff1c7;color:#775400;padding:3px 8px;border-radius:15px;font-size:12px;width:max-content;margin-top:5px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.formgrid input,.formgrid select{width:100%}label{display:block;font-weight:bold;margin:8px 0 4px}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #e5eaf1;padding:10px 0}.notice{background:#fff8e6;border-left:4px solid var(--gold);padding:12px}
+.total{text-align:right;font-size:21px;font-weight:bold;color:var(--navy);margin:14px 0}.review{background:#f5f7fb;padding:12px;border-radius:8px;margin:8px 0}.hidden{display:none!important}
+.badge{padding:3px 10px;border-radius:15px;font-size:12px;font-weight:bold;color:#fff;display:inline-block}
+.b-pending{background:#f5b82e;color:#4a3800}.b-confirmed{background:#1769aa}.b-shipped{background:#7b1fa2}.b-delivered{background:#168a45}.b-cancelled{background:#c62828}
+.order-card{border:1px solid #e5eaf1;border-radius:10px;padding:14px;margin:10px 0;background:#fff}
+.order-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
+.order-items{font-size:14px;color:#475467;margin:8px 0}.order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.small{font-size:13px;color:#667085}
+footer{background:#091d43;color:white;text-align:center;padding:22px;margin-top:30px}footer a{color:#ffe08a}
+@media(max-width:600px){nav a,nav button{font-size:13px;padding:6px}.row{align-items:flex-start}}
+</style></head>
+<body>
+<header><h1>KISAKYE DIGITAL GADGETS &amp; ACCESSORIES</h1><p class="tag">MOVE WITH THE GENERATION</p><p>Your trusted shop for digital gadgets and accessories</p></header>
+<nav>
+<a href="#home">Home</a><a href="#products">Products</a><a href="#offers">Offers</a><a href="#cart">Cart (<span id="count">0</span>)</a><a href="#myorders">My Orders</a><a href="#reviews">Reviews</a><a href="#payments">Payment</a>
+<button onclick="showAdmin()">Admin</button><button onclick="showAdminOrders()">Orders</button>
+</nav>
+<main>
+<section id="home" class="hero"><h2>Welcome to Kisakye Digital Gadgets</h2><p>Browse our gadgets, add products to your cart, then place an order or send it through WhatsApp.</p><p><b>Location:</b> Misita, Luuka</p><a class="cta" href="#products">Shop products</a> <a class="cta" href="https://wa.me/256750383667">Chat on WhatsApp</a></section>
+
+<section id="products"><h2 class="section-title">Our products</h2><div class="tools"><input id="search" placeholder="Search products..." oninput="render()"><select id="category" onchange="render()"><option>All</option><option>Phones</option><option>Chargers</option><option>Earphones</option><option>Power banks</option><option>Memory cards</option><option>USB flash disks</option><option>Screen guards</option><option>Extension cables</option></select></div><div class="grid" id="products-grid"></div></section>
+<section id="offers"><h2 class="section-title">New arrivals</h2><div class="grid" id="new-grid"></div><h2 class="section-title">Special offers</h2><div class="grid" id="offer-grid"></div></section>
+
+<section id="cart"><h2 class="section-title">Shopping cart</h2><div class="panel">
+<div id="cart-items">Your cart is empty.</div>
+<div class="total" id="total">Total: UGX 0</div>
+<div class="formgrid">
+<div><label for="buyer">Your name *</label><input id="buyer" placeholder="Your full name"></div>
+<div><label for="place">Your location</label><input id="place" placeholder="e.g. Luuka, Iganga, Jinja"></div>
+<div><label for="delivery">Delivery option</label><select id="delivery"><option>Shop Pickup (Misita, Luuka)</option><option>Delivery</option></select></div>
+</div>
+<label for="notes">Extra notes (optional)</label><input id="notes" style="width:100%" placeholder="Color preference, phone model, etc.">
+<p><button class="btn" onclick="placeOrder()">Place order</button> <button class="btn" style="background:#1769aa" onclick="orderWhatsApp()">Order through WhatsApp</button> <button onclick="clearCart()">Clear cart</button></p>
+<p class="notice">Placing an order saves it in this browser. We will confirm availability, delivery and payment details. This website does not process payments.</p>
+</div></section>
+
+<section id="myorders"><h2 class="section-title">My orders</h2><div class="panel">
+<p class="notice">Orders placed from this device appear here. Keep your order number safe.</p>
+<div id="myorders-list">No orders yet.</div>
+</div></section>
+
+<section id="reviews"><h2 class="section-title">Customer reviews</h2><div class="panel"><div id="reviews-list"></div><h3>Leave a review</h3><label for="reviewer">Your name</label><input id="reviewer" placeholder="Name"><label for="review">Your review</label><textarea id="review" rows="3" placeholder="Write your experience"></textarea><p><button class="btn" onclick="addReview()">Submit review</button></p><small>Reviews are saved only in this browser on this device; they are not automatically shared with other visitors.</small></div></section>
+
+<section id="payments" class="section-title">Mobile Money payment information</h2><div class="panel"><h3>MTN Mobile Money &amp; Airtel Money</h3><p>Contact us to confirm the correct merchant number/payment instructions and total before sending money.</p><p>WhatsApp: <a href="https://wa.me/256750383667">0750 383 667</a> / <a href="https://wa.me/256706966749">0706 966 749</a></p><p class="notice">Never send money to an unconfirmed number. No payment is collected on this website.</p></div></section>
+
+<section id="admin" class="hidden"><h2 class="section-title">Admin: add or remove products</h2><div class="panel"><p class="notice"><b>Demo only:</b> PIN protection here is not secure. Product changes are saved in this browser only.</p><div id="login"><label for="pin">Demo PIN (1234)</label><input id="pin" type="password"><button class="btn" onclick="login()">Unlock</button></div><div id="admin-form" class="hidden"><div class="formgrid"><div><label for="pname">Product name</label><input id="pname"></div><div><label for="pcat">Category</label><select id="pcat"><option>Phones</option><option>Chargers</option><option>Earphones</option><option>Power banks</option><option>Memory cards</option><option>USB flash disks</option><option>Screen guards</option><option>Extension cables</option></select></div><div><label for="pprice">Price (UGX)</label><input id="pprice" type="number" min="1"></div><div><label for="pold">Old price (optional)</label><input id="pold" type="number" min="0"></div><div><label for="pmedia">Image URL or Filename</label><input id="pmedia" placeholder="smartphone.jpg or https://..."></div><div><label for="ptype">Media type</label><select id="ptype"><option>image</option><option>video</option></select></div></div><label for="pdesc">Description</label><textarea id="pdesc" rows="2"></textarea><p><label><input type="checkbox" id="pnew"> New arrival</label><label><input type="checkbox" id="poffer"> Special offer</label></p><button class="btn" onclick="addProduct()">Add product</button> <button onclick="logout()">Lock admin</button><h3>Existing products</h3><div id="admin-list"></div></div></div></section>
+
+<section id="admin-orders" class="hidden"><h2 class="section-title">Admin: orders</h2><div class="panel">
+<p class="notice"><b>Demo only:</b> Orders are saved in this browser only.</p>
+<div class="tools"><select id="order-filter" onchange="renderAdminOrders()"><option value="All">All statuses</option><option>Pending</option><option>Confirmed</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select><input id="order-search" placeholder="Search order number or name..." oninput="renderAdminOrders()"></div>
+<div id="admin-orders-list">No orders yet.</div>
+</div></section>
+</main>
+<footer><b>Kisakye Digital Gadgets &amp; Accessories</b><p>Move With The Generation</p><p>Misita, Luuka | 0750 383 667 | 0706 966 749</p><p>nelsonmulira8@gmail.com</p><p>&copy; 2026 Kisakye Digital Gadgets</p></footer>
+<script>
+const WHATSAPP="256750383667";
+
+// LOOK HERE: I changed the images so you can see them immediately!
+const starter=[
+{id:1,name:"Smartphone",category:"Phones",price:250000,desc:"A smartphone for everyday use.",new:true,offer:false,media:"df8e7d8850a44014b79ec7c0e790cb09.jpg",type:"image"},
+{id:2,name:"Phone charger",category:"Chargers",price:25000,old:30000,desc:"Reliable phone charger.",media:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400",type:"image",new:true,offer:true},
+{id:3,name:"Earphones",category:"Earphones",price:15000,desc:"Earphones for music and calls.",media:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400",type:"image"},
+{id:4,name:"Power bank",category:"Power banks",price:45000,desc:"Portable charging for your devices.",new:true,media:"https://images.unsplash.com/photo-1609592806596-b40d9e5c9e8b?w=400",type:"image"},
+{id:5,name:"Memory card",category:"Memory cards",price:20000,old:25000,desc:"Extra storage.",offer:true,media:"https://images.unsplash.com/df8e7d8850a44014b79ec7c0e790cb09.jpg",type:"image"},
+{id:6,name:"USB flash disk",category:"USB flash disks",price:12000,desc:"Store and transfer files.",media:"https://images.unsplash.com/photo-1618410320928-25228d811631?w=400",type:"image"},
+{id:7,name:"Screen guard",category:"Screen guards",price:10000,desc:"Helps protect your screen.",media:"https://images.unsplash.com/photo-1580910051074-3eb694886505?w=400",type:"image"},
+{id:8,name:"Extension cable",category:"Extension cables",price:30000,desc:"For home and office use.",media:"https://images.unsplash.com/photo-1558442074-3c19857bc1dc?w=400",type:"image"}
+];
+
+let products=JSON.parse(localStorage.getItem("kg_products")||"null")||starter;
+let cart=JSON.parse(localStorage.getItem("kg_cart")||"[]");
+let reviews=JSON.parse(localStorage.getItem("kg_reviews")||"[]");
+let orders=JSON.parse(localStorage.getItem("kg_orders")||"[]");
+const money=n=>"UGX "+Number(n).toLocaleString("en-UG");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function save(){localStorage.setItem("kg_products",JSON.stringify(products));localStorage.setItem("kg_cart",JSON.stringify(cart))}
+function saveOrders(){localStorage.setItem("kg_orders",JSON.stringify(orders))}
+
+function orderThumb(item, size=64){
+  const s = `width:${size}px;height:${size}px;object-fit:cover;border-radius:8px;background:#eef3f9;flex:none;border:1px solid #e5eaf1`;
+  if(!item.media) return `<div style="${s};display:flex;align-items:center;justify-content:center;font-size:26px">📦</div>`;
+  const isVid = item.type==="video" || item.media.toLowerCase().endsWith(".mp4");
+  return isVid ? `<video src="${esc(item.media)}" muted style="${s}"></video>` : `<img src="${esc(item.media)}" alt="${esc(item.name)}" style="${s}">`;
+}
+
+function card(p){
+  let media=p.media?(p.type==="video"||p.media.toLowerCase().endsWith(".mp4")?`<video controls muted loop playsinline src="${esc(p.media)}"></video>`:`<img src="${esc(p.media)}" alt="${esc(p.name)}">`):'<div class="placeholder">📦</div>';
+  return `<article class="card"><div class="media">${media}</div>${p.new?'<span class="pill">NEW ARRIVAL</span>':''}${p.offer?'<span class="pill">SPECIAL OFFER</span>':''}<h3>${esc(p.name)}</h3><div class="price">${money(p.price)} ${p.old?`<span class="old">${money(p.old)}</span>`:""}</div><p>${esc(p.desc||"Ask us for details.")}</p><button class="btn" onclick="addCart(${p.id})">Add to cart</button></article>`
+}
+
+function render(){
+  let q=document.getElementById("search").value.toLowerCase(),cat=document.getElementById("category").value;
+  let match=products.filter(p=>(cat==="All"||p.category===cat)&&(`${p.name} ${p.category} ${p.desc||""}`).toLowerCase().includes(q));
+  document.getElementById("products-grid").innerHTML=match.map(card).join("")||"No matching products.";
+  document.getElementById("new-grid").innerHTML=products.filter(p=>p.new).map(card).join("")||"New arrivals will appear here.";
+  document.getElementById("offer-grid").innerHTML=products.filter(p=>p.offer).map(card).join("")||"Special offers will appear here.";
+  renderCart();renderAdmin();renderMyOrders();renderAdminOrders()
+}
+
+function addCart(id){let x=cart.find(i=>i.id===id);x?x.qty++:cart.push({id,qty:1});save();renderCart()}
+function qty(id,n){let x=cart.find(i=>i.id===id);if(!x)return;x.qty+=n;if(x.qty<1)cart=cart.filter(i=>i.id!==id);save();renderCart()}
+function clearCart(){cart=[];save();renderCart()}
+
+function renderCart(){
+  document.getElementById("count").textContent=cart.reduce((a,x)=>a+x.qty,0);
+  let total=0;
+  let rows=cart.map(x=>{let p=products.find(y=>y.id===x.id);if(!p)return"";total+=p.price*x.qty;return `<div class="row"><span><b>${esc(p.name)}</b><br>${money(p.price)} × ${x.qty} = ${money(p.price*x.qty)}</span><span><button onclick="qty(${p.id},-1)">−</button> ${x.qty} <button onclick="qty(${p.id},1)">+</button> <button onclick="qty(${p.id},-${x.qty})">Remove</button></span></div>`}).join("");
+  document.getElementById("cart-items").innerHTML=rows||"Your cart is empty.";
+  document.getElementById("total").textContent="Total: "+money(total)
+}
+
+function orderWhatsApp(){
+  if(!cart.length)return alert("Your cart is empty.");
+  let name=document.getElementById("buyer").value.trim();if(!name)return alert("Please enter your name.");
+  let loc=document.getElementById("place").value.trim();
+  let total=0,lines=cart.map(x=>{let p=products.find(y=>y.id===x.id);if(!p)return"";total+=p.price*x.qty;return `${p.name} x ${x.qty} = ${money(p.price*x.qty)}`});
+  let msg=`Hello Kisakye Digital Gadgets. I want to order:\nName: ${name}\nLocation: ${loc||"Not provided"}\n${lines.join("\n")}\nTotal: ${money(total)}\nPlease confirm availability and payment/delivery details.`;
+  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank")
+}
+
+function makeOrderNumber(){
+  const d=new Date();
+  const ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+  const n=String(orders.length+1).padStart(3,"0");
+  return `KDG-${ymd}-${n}`;
+}
+
+function placeOrder(){
+  if(!cart.length)return alert("Your cart is empty.");
+  const name=document.getElementById("buyer").value.trim();
+  if(!name)return alert("Please enter your name.");
+  const loc=document.getElementById("place").value.trim();
+  const delivery=document.getElementById("delivery").value;
+  const notes=document.getElementById("notes").value.trim();
+  let total=0;
+  
+  // This line saves the image into the order!
+  const items=cart.map(x=>{
+    const p=products.find(y=>y.id===x.id);
+    if(!p)return null;
+    total+=p.price*x.qty;
+    return {id:p.id, name:p.name, price:p.price, qty:x.qty, media:p.media||"", type:p.type||"image"};
+  }).filter(Boolean);
+
+  const order={id:makeOrderNumber(),createdAt:new Date().toISOString(),customer:name,location:loc,delivery,notes,items,total,status:"Pending"};
+  orders.push(order);saveOrders();
+  cart=[];save();renderCart();renderMyOrders();renderAdminOrders();
+  alert(`Order placed successfully!\n\nOrder number: ${order.id}\nTotal: ${money(order.total)}\n\nWe will confirm availability and payment/delivery details.\nSave this order number.`);
+}
+
+function renderMyOrders(){
+  const el=document.getElementById("myorders-list");if(!el)return;
+  if(!orders.length){el.innerHTML="No orders yet.";return}
+  el.innerHTML=orders.slice().reverse().map(o=>`
+    <div class="order-card">
+      <div class="order-head"><b>${o.id}</b><span class="badge b-${o.status.toLowerCase()}">${o.status}</span></div>
+      <div class="small">${new Date(o.createdAt).toLocaleString()} • ${esc(o.customer)} • ${esc(o.delivery)}</div>
+      <div class="order-items">${o.items.map(i=>`
+        <div style="display:flex;align-items:center;gap:10px;margin:8px 0">
+          ${orderThumb(i)}
+          <div><b>${esc(i.name)}</b><br><span class="small">${money(i.price)} × ${i.qty}</span></div>
+        </div>`).join("")}</div>
+      <div><b>Total: ${money(o.total)}</b></div>
+      <div class="order-actions">
+        <button class="btn" style="background:#1769aa" onclick="viewOrder('${o.id}')">View details</button>
+        ${o.status==="Pending"?`<button class="btn" style="background:#c62828" onclick="cancelOrder('${o.id}')">Cancel order</button>`:""}
+      </div>
+    </div>`).join("");
+}
+
+function viewOrder(id){
+  const o=orders.find(x=>x.id===id);if(!o)return;
+  alert(`Order ${o.id}\nStatus: ${o.status}\nDate: ${new Date(o.createdAt).toLocaleString()}\n\nCustomer: ${o.customer}\nLocation: ${o.location||"-"}\nMethod: ${o.delivery}\nNotes: ${o.notes||"-"}\n\nItems:\n${o.items.map(i=>`- ${i.name} x ${i.qty} = ${money(i.price*i.qty)}`).join("\n")}\n\nTotal: ${money(o.total)}`);
+}
+
+function cancelOrder(id){
+  const o=orders.find(x=>x.id===id);if(!o)return;
+  if(o.status!=="Pending")return alert("Only pending orders can be cancelled.");
+  if(!confirm("Cancel this order?"))return;
+  o.status="Cancelled";saveOrders();renderMyOrders();renderAdminOrders();
+}
+
+function showAdminOrders(){document.getElementById("admin-orders").classList.remove("hidden");document.getElementById("admin-orders").scrollIntoView({behavior:"smooth"});renderAdminOrders()}
+function renderAdminOrders(){
+  const el=document.getElementById("admin-orders-list");if(!el)return;
+  const filter=document.getElementById("order-filter")?.value||"All";
+  const q=(document.getElementById("order-search")?.value||"").toLowerCase();
+  const list=orders.slice().reverse().filter(o=>(filter==="All"||o.status===filter)&&(o.id.toLowerCase().includes(q)||o.customer.toLowerCase().includes(q)));
+  if(!list.length){el.innerHTML="No orders match.";return}
+  el.innerHTML=list.map(o=>`
+    <div class="order-card">
+      <div class="order-head"><b>${o.id}</b><span class="badge b-${o.status.toLowerCase()}">${o.status}</span></div>
+      <div class="small">${new Date(o.createdAt).toLocaleString()} • ${esc(o.customer)} • ${esc(o.location||"-")} • ${esc(o.delivery)}</div>
+      <div class="order-items">${o.items.map(i=>`
+        <div style="display:flex;align-items:center;gap:10px;margin:8px 0">
+          ${orderThumb(i)}
+          <div><b>${esc(i.name)}</b><br><span class="small">${money(i.price)} × ${i.qty} = ${money(i.price*i.qty)}</span></div>
+        </div>`).join("")}</div>
+      <div><b>Total: ${money(o.total)}</b></div>
+      <div class="order-actions">
+        <select onchange="setOrderStatus('${o.id}', this.value)">
+          ${["Pending","Confirmed","Shipped","Delivered","Cancelled"].map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}
+        </select>
+        <a class="btn" style="background:#168a45" target="_blank" href="https://wa.me/?text=${encodeURIComponent("Hello "+o.customer+", your order "+o.id+" status is now: "+o.status)}">WhatsApp customer</a>
+        <button class="btn" style="background:#c62828" onclick="deleteOrder('${o.id}')">Delete</button>
+      </div>
+    </div>`).join("");
+}
+function setOrderStatus(id,status){const o=orders.find(x=>x.id===id);if(!o)return;o.status=status;saveOrders();renderAdminOrders();renderMyOrders()}
+function deleteOrder(id){if(!confirm("Delete order permanently?"))return;orders=orders.filter(o=>o.id!==id);saveOrders();renderAdminOrders();renderMyOrders()}
+
+function addReview(){let n=document.getElementById("reviewer").value.trim(),t=document.getElementById("review").value.trim();if(!n||!t)return alert("Enter your name and review.");reviews.push({n,t});localStorage.setItem("kg_reviews",JSON.stringify(reviews));showReviews();document.getElementById("reviewer").value="";document.getElementById("review").value=""}
+function showReviews(){document.getElementById("reviews-list").innerHTML=reviews.map(r=>`<div class="review"><b>${esc(r.n)}</b><br>${esc(r.t)}</div>`).join("")||"We welcome your feedback after shopping with us."}
+function showAdmin(){document.getElementById("admin").classList.remove("hidden");document.getElementById("admin").scrollIntoView({behavior:"smooth"})}
+function login(){if(document.getElementById("pin").value==="1234"){document.getElementById("login").classList.add("hidden");document.getElementById("admin-form").classList.remove("hidden")}else alert("Incorrect demo PIN")}
+function logout(){document.getElementById("login").classList.remove("hidden");document.getElementById("admin-form").classList.add("hidden");document.getElementById("pin").value=""}
+function addProduct(){let name=document.getElementById("pname").value.trim(),price=Number(document.getElementById("pprice").value);if(!name||price<=0)return alert("Enter a product name and valid price.");products.push({id:Date.now(),name,category:document.getElementById("pcat").value,price,old:Number(document.getElementById("pold").value)||0,media:document.getElementById("pmedia").value.trim(),type:document.getElementById("ptype").value,desc:document.getElementById("pdesc").value,new:document.getElementById("pnew").checked,offer:document.getElementById("poffer").checked});save();render();["pname","pprice","pold","pmedia","pdesc"].forEach(id=>document.getElementById(id).value="");document.getElementById("pnew").checked=false;document.getElementById("poffer").checked=false;alert("Product added in this browser.")}
+function removeProduct(id){if(!confirm("Delete this product?"))return;products=products.filter(p=>p.id!==id);cart=cart.filter(x=>x.id!==id);save();render()}
+function renderAdmin(){let el=document.getElementById("admin-list");if(el)el.innerHTML=products.map(p=>`<div class="row">${esc(p.name)} — ${money(p.price)} <button onclick="removeProduct(${p.id})">Delete</button></div>`).join("")}
+
+render();showReviews();
+</script></body></html>
